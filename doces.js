@@ -15,12 +15,13 @@ function qtyControl(name) {
     <button type="button" data-inc="${name}" aria-label="Mais ${STEP}">+</button></div>`;
 }
 
+const productSlug = name => name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let filter = "Todos";
 function render() {
   $("#products").innerHTML = PRODUCTS.filter(p => filter === "Todos" || p.cat === filter).map(p => `
     <article class="item${cart.doceQty(p.name) ? " in-cart" : ""}" data-name="${p.name}">
       <div class="product-img${p.cut ? " is-cut" : ""}">${p.cut || p.img ? `<img loading="lazy" src="${p.cut || p.img}" alt="${p.name}" onerror="this.remove()">` : ""}</div>
-      <div class="product-line"><h3>${p.name}</h3><span>${money(p.price)}</span></div>
+      <div class="product-line"><h3><a style="text-decoration:none" href="/doces/${productSlug(p.name)}/">${p.name}</a></h3><span>${money(p.price)}</span></div>
       <p>${p.desc}</p>
       <div class="item-action">${qtyControl(p.name)}</div>
     </article>`).join("");
